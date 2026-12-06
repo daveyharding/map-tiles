@@ -16,10 +16,11 @@
 <div id="bar">
   Style:
   <select id="pick"><option value="light">light</option><option value="dark">dark</option></select>
+  <label><input type="checkbox" id="terrain"> terrain</label>
 </div>
 <div id="map"></div>
 <script>
-  // Preview of this repo's styles. Add ?style=dark&lat=..&lon=..&z=.. to the address to jump somewhere.
+  // Preview of this repo's styles. Add ?style=dark&terrain=1&lat=..&lon=..&z=.. to the address to jump somewhere.
   const q = new URLSearchParams(location.search);
   const pick = document.getElementById('pick');
   pick.value = q.get('style') === 'dark' ? 'dark' : 'light';
@@ -29,6 +30,12 @@
     center: [parseFloat(q.get('lon')) || -97.04, parseFloat(q.get('lat')) || 32.9],
     zoom: parseFloat(q.get('z')) || 10,
   });
+  const terrain = document.getElementById('terrain');
+  terrain.checked = q.get('terrain') === '1';
+  // The hill shading is in both styles, hidden; apps turn it on the same way.
+  const shade = () => map.getLayer('hillshade') && map.setLayoutProperty('hillshade', 'visibility', terrain.checked ? 'visible' : 'none');
+  map.on('styledata', shade);
+  terrain.onchange = shade;
   pick.onchange = () => map.setStyle(`styles/${pick.value}.json`);
 </script>
 </body>
