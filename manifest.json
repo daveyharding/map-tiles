@@ -1,0 +1,11 @@
+{
+  "version": "2026-12-06",
+  "styles": {
+    "light": "styles/light.json",
+    "dark": "styles/dark.json"
+  },
+  "hosts": [
+    "tiles.openfreemap.org"
+  ],
+  "attribution": "OpenFreeMap, (c) OpenMapTiles, data (c) OpenStreetMap contributors"
+}

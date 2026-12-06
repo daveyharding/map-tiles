@@ -1,0 +1,9 @@
+The style files in this repository (styles/*.json, tools/, index.html) are dedicated to the
+public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+This covers only the style definitions. The map tiles and fonts they load are not part of this
+repository and keep their own licences:
+- Map data (c) OpenStreetMap contributors, Open Database License: https://www.openstreetmap.org/copyright
+- Vector tile schema (c) OpenMapTiles: https://www.openmaptiles.org/
+- Tiles and fonts served by OpenFreeMap: https://openfreemap.org
+Any map that uses these styles must show that attribution.
