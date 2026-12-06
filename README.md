@@ -7,24 +7,28 @@ Two quiet base-map styles, **light** and **dark**, for apps that draw their own 
 | Light | `https://daveyharding.github.io/map-tiles/styles/light.json` |
 | Dark | `https://daveyharding.github.io/map-tiles/styles/dark.json` |
 
-Preview: <https://daveyharding.github.io/map-tiles/> (add `?style=dark` to see the dark one).
+Preview: <https://daveyharding.github.io/map-tiles/> (add `?style=dark` to see the dark one, `&terrain=1` for hill shading).
 
 ## What's in them
 
 Land, water, parks, main roads, borders, airports (runways and taxiways drawn, IATA codes labelled) and place names. There are no icons, so there's no sprite sheet to download. Fonts are Noto Sans.
 
+**Terrain (hill shading):** both styles include a `hillshade` layer that is hidden by default. An app shows it by setting the layer's `visibility` layout property to `visible` (MapLibre Native: `style.getLayer("hillshade").setProperties(visibility(VISIBLE))`; GL JS: `map.setLayoutProperty("hillshade", "visibility", "visible")`). While it's hidden, no elevation tiles are downloaded.
+
+**No satellite view.** No free imagery source allows use in a paid, published app without a key or account: Esri World Imagery needs an ArcGIS subscription and limits commercial use, EOX Sentinel-2 cloudless is non-commercial unless licensed, and MapTiler and Mapbox need an API key and a paid plan for commercial use or past a free limit.
+
 ## Where the map comes from
 
-The vector tiles and fonts come from [OpenFreeMap](https://openfreemap.org) (`tiles.openfreemap.org`): free, no API key, no account, no usage limits, commercial use allowed. The map data is OpenStreetMap. That's the only host a style here may point to; `manifest.json` lists it, and apps can refuse a style that names any other host.
+The vector tiles and fonts come from [OpenFreeMap](https://openfreemap.org) (`tiles.openfreemap.org`): free, no API key, no account, no usage limits, commercial use allowed. The map data is OpenStreetMap. Hill shading comes from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles) (`elevation-tiles-prod.s3.amazonaws.com`, terrarium encoding): public, no key or account, from the AWS Open Data programme. These two are the only hosts a style here may point to; `manifest.json` lists them, and apps can refuse a style that names any other host.
 
 OpenFreeMap runs on donations. If an app here does well, please consider [sponsoring it](https://github.com/sponsors/hyperknot).
 
-**Attribution is required** wherever a map is shown: "OpenFreeMap © OpenMapTiles, Data from OpenStreetMap". MapLibre shows it from the style automatically; keep its attribution button visible.
+**Attribution is required** wherever a map is shown: "OpenFreeMap © OpenMapTiles, Data from OpenStreetMap". MapLibre shows it from the style automatically; keep its attribution button visible, or show the same text another way that is always reachable on the map. With terrain on, also credit "Terrain: Mapzen, USGS, NOAA and others"; the [full list of elevation sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) belongs in the app's About or credits.
 
 ## Files
 
 - `styles/light.json`, `styles/dark.json`: MapLibre style spec v8.
-- `manifest.json`: version date, style paths, the allowed tile host and the attribution line.
+- `manifest.json`: version date, style paths, the allowed hosts, the attribution lines and the terrain layer id.
 - `tools/build_styles.py`: builds both styles and the manifest from one layer list and two palettes. Edit the script, then run `python3 tools/build_styles.py`; never edit the JSON by hand.
 - `index.html`: the preview page (loads MapLibre GL JS from unpkg; apps don't use it).
 

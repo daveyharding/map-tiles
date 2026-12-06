@@ -5,7 +5,10 @@
     "dark": "styles/dark.json"
   },
   "hosts": [
-    "tiles.openfreemap.org"
+    "tiles.openfreemap.org",
+    "elevation-tiles-prod.s3.amazonaws.com"
   ],
-  "attribution": "OpenFreeMap, (c) OpenMapTiles, data (c) OpenStreetMap contributors"
+  "attribution": "OpenFreeMap, (c) OpenMapTiles, data (c) OpenStreetMap contributors",
+  "terrain_layer": "hillshade",
+  "terrain_attribution": "Terrain: Mapzen, USGS, NOAA and others (https://github.com/tilezen/joerd/blob/master/docs/attribution.md)"
 }

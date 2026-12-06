@@ -7,11 +7,19 @@ Edit the palettes or layers here, never the JSON files by hand, so both styles s
 The styles are deliberately quiet: land, water, parks, main roads, borders, airports (runways
 drawn, IATA codes labelled) and place names. No icons, so no sprite sheet to download. They are
 made to sit under moving markers (aircraft, vehicles, pins) without competing with them.
+
+Both styles also carry hill shading (the "hillshade" layer) from the free AWS Terrain Tiles,
+hidden by default: an app turns it on by setting the layer's visibility to "visible". A hidden
+layer downloads nothing.
 """
 import json
 import pathlib
 
 TILES = "https://tiles.openfreemap.org"
+# Terrain Tiles on AWS (Registry of Open Data, elevation-tiles-prod, terrarium encoding):
+# public, no key or account. Credit: Mapzen plus the elevation sources (USGS, NOAA and others).
+TERRAIN = "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
+TERRAIN_LAYER = "hillshade"
 VERSION = "2026-12-06"
 
 PALETTES = {
@@ -39,6 +47,10 @@ PALETTES = {
         "place_text": "#34404e",
         "place_text_minor": "#5c6876",
         "halo": "#f7f9f8",
+        "shade": "#55606b",
+        "shade_light": "#ffffff",
+        "shade_accent": "#6b7580",
+        "shade_strength": 0.45,
     },
     "dark": {
         "background": "#0f1726",
@@ -64,6 +76,10 @@ PALETTES = {
         "place_text": "#b7c3d3",
         "place_text_minor": "#7d8a9c",
         "halo": "#0f1726",
+        "shade": "#000000",
+        "shade_light": "#4a5a76",
+        "shade_accent": "#05080f",
+        "shade_strength": 0.5,
     },
 }
 
@@ -97,6 +113,12 @@ def layers(p):
         {**src, "id": "landuse-residential", "type": "fill", "source-layer": "landuse", "minzoom": 8,
          "filter": ["match", ["get", "class"], ["residential", "suburb", "neighbourhood"], True, False],
          "paint": {"fill-color": p["residential"], "fill-opacity": 0.8}},
+        # Hill shading, hidden until an app turns it on (under water, roads and labels).
+        {"id": TERRAIN_LAYER, "type": "hillshade", "source": "terrain",
+         "layout": {"visibility": "none"},
+         "paint": {"hillshade-shadow-color": p["shade"], "hillshade-highlight-color": p["shade_light"],
+                   "hillshade-accent-color": p["shade_accent"], "hillshade-exaggeration": p["shade_strength"],
+                   "hillshade-illumination-direction": 315}},
         {**src, "id": "water", "type": "fill", "source-layer": "water",
          "filter": ["!=", ["get", "brunnel"], "tunnel"], "paint": {"fill-color": p["water"]}},
         {**src, "id": "waterway", "type": "line", "source-layer": "waterway", "minzoom": 8,
@@ -193,7 +215,16 @@ def style(name, p):
                 "attribution": '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> '
                                '<a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> '
                                'Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
-            }
+            },
+            "terrain": {
+                "type": "raster-dem",
+                "tiles": [TERRAIN],
+                "encoding": "terrarium",
+                "tileSize": 256,
+                "maxzoom": 15,
+                "attribution": 'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" '
+                               'target="_blank">Mapzen, USGS, NOAA and others</a>',
+            },
         },
         "glyphs": f"{TILES}/fonts/{{fontstack}}/{{range}}.pbf",
         "layers": layers(p),
@@ -209,8 +240,11 @@ def main():
     manifest = {
         "version": VERSION,
         "styles": {n: f"styles/{n}.json" for n in PALETTES},
-        "hosts": ["tiles.openfreemap.org"],
+        "hosts": ["tiles.openfreemap.org", "elevation-tiles-prod.s3.amazonaws.com"],
         "attribution": "OpenFreeMap, (c) OpenMapTiles, data (c) OpenStreetMap contributors",
+        "terrain_layer": TERRAIN_LAYER,
+        "terrain_attribution": "Terrain: Mapzen, USGS, NOAA and others "
+                               "(https://github.com/tilezen/joerd/blob/master/docs/attribution.md)",
     }
     (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("wrote manifest.json")
