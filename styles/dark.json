@@ -2,7 +2,7 @@
  "version": 8,
  "name": "map-tiles dark",
  "metadata": {
-  "map-tiles:version": "2026-12-06",
+  "map-tiles:version": "2026-12-07",
   "map-tiles:theme": "dark"
  },
  "sources": {
@@ -127,9 +127,9 @@
    },
    "paint": {
     "hillshade-shadow-color": "#000000",
-    "hillshade-highlight-color": "#4a5a76",
+    "hillshade-highlight-color": "#5a6c8e",
     "hillshade-accent-color": "#05080f",
-    "hillshade-exaggeration": 0.5,
+    "hillshade-exaggeration": 0.85,
     "hillshade-illumination-direction": 315
    }
   },

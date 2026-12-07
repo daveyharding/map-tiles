@@ -2,7 +2,7 @@
  "version": 8,
  "name": "map-tiles light",
  "metadata": {
-  "map-tiles:version": "2026-12-06",
+  "map-tiles:version": "2026-12-07",
   "map-tiles:theme": "light"
  },
  "sources": {
@@ -126,10 +126,10 @@
     "visibility": "none"
    },
    "paint": {
-    "hillshade-shadow-color": "#55606b",
+    "hillshade-shadow-color": "#36404a",
     "hillshade-highlight-color": "#ffffff",
-    "hillshade-accent-color": "#6b7580",
-    "hillshade-exaggeration": 0.45,
+    "hillshade-accent-color": "#4a5460",
+    "hillshade-exaggeration": 0.8,
     "hillshade-illumination-direction": 315
    }
   },

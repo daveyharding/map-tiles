@@ -20,7 +20,7 @@ TILES = "https://tiles.openfreemap.org"
 # public, no key or account. Credit: Mapzen plus the elevation sources (USGS, NOAA and others).
 TERRAIN = "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
 TERRAIN_LAYER = "hillshade"
-VERSION = "2026-12-06"
+VERSION = "2026-12-07"
 
 PALETTES = {
     "light": {
@@ -47,10 +47,12 @@ PALETTES = {
         "place_text": "#34404e",
         "place_text_minor": "#5c6876",
         "halo": "#f7f9f8",
-        "shade": "#55606b",
+        # Stronger than the first cut (owner, 2026-12-07: "it doesn't change much visually when
+        # terrain button pressed"): darker shadows and more exaggeration, so gentle hills show.
+        "shade": "#36404a",
         "shade_light": "#ffffff",
-        "shade_accent": "#6b7580",
-        "shade_strength": 0.45,
+        "shade_accent": "#4a5460",
+        "shade_strength": 0.8,
     },
     "dark": {
         "background": "#0f1726",
@@ -77,9 +79,9 @@ PALETTES = {
         "place_text_minor": "#7d8a9c",
         "halo": "#0f1726",
         "shade": "#000000",
-        "shade_light": "#4a5a76",
+        "shade_light": "#5a6c8e",
         "shade_accent": "#05080f",
-        "shade_strength": 0.5,
+        "shade_strength": 0.85,
     },
 }
 
